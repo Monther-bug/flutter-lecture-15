@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lecture 15 · APIs, HTTP &amp; JSON</title>
-  <meta name="description" content="Mobile App Development with Flutter, Lecture 15: What APIs, HTTP requests and JSON are, and how to download posts from the internet with the http package and show them with FutureBuilder and ListView.builder.">
+  <meta name="description" content="Mobile App Development with Flutter, Lecture 15: APIs, HTTP and JSON, then a real example step by step: the NBA teams from the balldontlie API with the http package, a Team model, async/await, setState and ListView.builder.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Sora:wght@600;700&amp;display=swap" rel="stylesheet">
@@ -91,7 +91,7 @@
     <div class="stagger">
       <p class="kicker">Lecture 15 · Mobile App Development</p>
       <h1 class="hero">APIs 1: HTTP, JSON &amp;<br><span class="grad-text">Your First GET Request</span></h1>
-      <p class="lead lead--hero">Your app talks to the internet. Today it downloads 100 posts from a real API and shows them in a list.</p>
+      <p class="lead lead--hero">Your app talks to the internet. Today it downloads the NBA teams from a real API and shows them in a list.</p>
       <div class="chips">
         <span class="chip"><span class="avatar">MI</span>Eng. Monther Ibrahim</span>
         <span class="chip"><span class="avatar">M</span>Muhammad, M.Sc.</span>
@@ -102,27 +102,7 @@
     <div class="title-right" aria-hidden="true">
       <div class="logo-glow" style="left:0; top:12%;"></div>
       <div class="net">
-        <div class="ph" style="--pw:13cqw;">
-          <div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div>
-            <div class="appbar" style="--ab:#FBF8FF;">Posts</div>
-            <div class="m-list"><div class="m-tile"><span class="m-cav">1</span><div><span class="m-tt">sunt aut facere repellat provident occaecati excepturi optio reprehenderit</span><span class="m-st">quia et suscipit
-suscipit recusandae consequuntur expedita et cum
-reprehenderit molestiae ut ut quas totam
-nostrum rerum est autem sunt rem eveniet architecto</span></div></div><div class="m-tile"><span class="m-cav">2</span><div><span class="m-tt">qui est esse</span><span class="m-st">est rerum tempore vitae
-sequi sint nihil reprehenderit dolor beatae ea dolores neque
-fugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis
-qui aperiam non debitis possimus qui neque nisi nulla</span></div></div><div class="m-tile"><span class="m-cav">3</span><div><span class="m-tt">ea molestias quasi exercitationem repellat qui ipsa sit aut</span><span class="m-st">et iusto sed quo iure
-voluptatem occaecati omnis eligendi aut ad
-voluptatem doloribus vel accusantium quis pariatur
-molestiae porro eius odio et labore et velit aut</span></div></div><div class="m-tile"><span class="m-cav">4</span><div><span class="m-tt">eum et est occaecati</span><span class="m-st">ullam et saepe reiciendis voluptatem adipisci
-sit amet autem assumenda provident rerum culpa
-quis hic commodi nesciunt rem tenetur doloremque ipsam iure
-quis sunt voluptatem rerum illo velit</span></div></div><div class="m-tile"><span class="m-cav">5</span><div><span class="m-tt">nesciunt quas odio</span><span class="m-st">repudiandae veniam quaerat sunt sed
-alias aut fugiat sit autem sed est
-voluptatem omnis possimus esse voluptatibus quis
-est aut tenetur dolor neque</span></div></div></div>
-          </div>
-        </div>
+        <div class="ph" style="--pw:13cqw;"><div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div><div class="appbar" style="--ab:#FBF8FF;">NBA Teams</div><div class="m-list"><div class="m-tile m-tile--plain"><div><span class="m-tt">Atlanta Hawks</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Boston Celtics</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Brooklyn Nets</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Charlotte Hornets</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Chicago Bulls</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Cleveland Cavaliers</span></div></div></div></div></div>
         <div class="net__mid">
           <div class="arl">request<div class="ar"></div></div>
           <div class="arl" style="--c:var(--ok);"><div class="ar ar--l"></div>response (JSON)</div>
@@ -130,7 +110,7 @@ est aut tenetur dolor neque</span></div></div></div>
         <div class="net__srv">
           <span class="cl"><svg class="ico"><use href="#i-cloud"/></svg><span>{ }</span></span>
           <b>Server</b>
-          <small>/posts</small>
+          <small>/v1/teams</small>
         </div>
       </div>
     </div>
@@ -152,9 +132,9 @@ est aut tenetur dolor neque</span></div></div></div>
         <div class="stop"><div class="stop__dot"><svg class="ico"><use href="#i-braces"/></svg><span class="stop__n">2</span></div><h3>JSON</h3><p>Read JSON and turn it into Dart maps and lists</p></div>
         <div class="stop"><div class="stop__dot"><svg class="ico"><use href="#i-package"/></svg><span class="stop__n">3</span></div><h3>Setup</h3><p>Set up <code>http</code> and the INTERNET permission</p></div>
         <div class="stop"><div class="stop__dot"><svg class="ico"><use href="#i-clock"/></svg><span class="stop__n">4</span></div><h3>Async</h3><p>Use <code>Future</code>, <code>async</code> and <code>await</code> without freezing the app</p></div>
-        <div class="stop"><div class="stop__dot"><svg class="ico"><use href="#i-list"/></svg><span class="stop__n">5</span></div><h3>Show it</h3><p>Download posts and show them with <code>FutureBuilder</code> + <code>ListView.builder</code></p></div>
+        <div class="stop"><div class="stop__dot"><svg class="ico"><use href="#i-list"/></svg><span class="stop__n">5</span></div><h3>Show it</h3><p>Download the NBA teams and show them with <code>ListView.builder</code></p></div>
       </div>
-      <div class="callout callout--ok goal"><svg class="ico"><use href="#i-target"/></svg><div><b>Goal:</b> a <b>Posts</b> page that downloads 100 posts from the internet and shows them in a scrolling list, with a spinner while loading and a message if something fails.</div></div>
+      <div class="callout callout--ok goal"><svg class="ico"><use href="#i-target"/></svg><div><b>Goal:</b> an <b>NBA Teams</b> page that downloads the teams from a real API and shows them in a scrolling list, with a spinner while loading.</div></div>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
   </div></div>
@@ -448,12 +428,56 @@ debugPrint('${posts.length} posts'); // 100 posts</pre>
   <aside class="notes"><p>Do it live: open <code>/posts</code>, <code>/posts/1</code> and <code>/users/1</code> (a map with a map inside: <code>address</code>). Most API bugs come from guessing the shape instead of looking at it for ten seconds.</p></aside>
 </section>
 
-<!-- 10 · Install http -->
+<!-- 10 · The NBA API: the endpoint -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
-      <p class="kicker">Setup · 1 of 2</p>
-      <h2 class="title">Install the <code>http</code> package</h2>
+      <p class="kicker">Our example · NBA data</p>
+      <h2 class="title">The NBA API: the endpoint</h2>
+      <p class="lead">An <b>endpoint</b> is just a web URL where the data lives. To get the teams, we send our waiter to this address:</p>
+    </header>
+    <div class="body" style="grid-template-columns: 1.05fr .95fr; gap:2.4cqw; align-items:start;">
+      <div class="side">
+        <div class="urlbar"><svg class="ico"><use href="#i-lock"/></svg><span><span class="u-base">https://api.balldontlie.io</span><span class="u-path">/v1/teams</span></span></div>
+        <div class="defs stagger">
+          <div class="def"><code>api.balldontlie.io</code><span>the restaurant</span></div>
+          <div class="def"><code>/v1/teams</code><span>the exact dish we want</span></div>
+          <div class="def"><code>Authorization</code><span>a free <b>API key</b> from balldontlie.io: it tells the server who is asking</span></div>
+        </div>
+        <div class="callout callout--warn"><svg class="ico"><use href="#i-lock"/></svg><div>No key? The server answers <b>401 Unauthorized</b>. That is why this URL shows an error in a normal browser tab.</div></div>
+      </div>
+      <div class="side">
+        <div class="term code code--lg">
+          <div class="term__bar"><i></i><i></i><i></i><span>GET /v1/teams</span><span class="grow"></span><span>response.body</span></div>
+<pre class="hl" data-groups="1,9:g1;2,8:g2;3-7:g3" style="font-size:1.35cqw;">{
+  "data": [
+    {
+      "id": 1,
+      "city": "Atlanta",
+      "full_name": "Atlanta Hawks"
+    }
+  ]
+}</pre>
+        </div>
+        <ol class="steps stagger">
+          <li><span>Starts with <code>{</code> → a <b>Map</b></span></li>
+          <li><span>The teams are in the key <code>"data"</code> → a <b>List</b></span></li>
+          <li><span>Each team: <code>id</code> (number), <code>city</code> and <code>full_name</code> (text)</span></li>
+        </ol>
+      </div>
+    </div>
+    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
+  </div></div>
+  <aside class="notes"><p>This is the same "look before you code" habit from slide 9. Our NBA API gives us a map with one key called <code>"data"</code>, which holds a list of basketball teams. The real answer has more keys per team (<code>name</code>, <code>abbreviation</code>, <code>conference</code>, <code>division</code>); we only use three.</p><p>Get your free key at balldontlie.io before class and test it in the live demo (slide 20).</p></aside>
+</section>
+
+<!-- 11 · Step 1 · http package -->
+<section class="slide">
+  <div class="canvas"><div class="frame">
+    <header class="head">
+      <p class="kicker">Step 1 · The tool</p>
+      <h2 class="title">Add the <code>http</code> package</h2>
+      <p class="lead">Flutter needs a tool to talk to the internet. We install the official <b>http</b> package: first in the terminal, then we import it at the top of our file.</p>
     </header>
     <div class="body walk">
       <div class="side">
@@ -468,344 +492,337 @@ dependencies:
   http: ^1.6.0</pre>
         </div>
         <div class="term code code--lg">
-          <div class="term__bar"><i></i><i></i><i></i><span>lib/pages/posts_page.dart</span><span class="grow"></span><span>at the top</span></div>
-<pre class="hl">import 'package:http/http.dart' as http;</pre>
+          <div class="term__bar"><i></i><i></i><i></i><span>lib/main.dart</span><span class="grow"></span><span>at the top</span></div>
+<pre class="hl" data-groups="1:g1;3:g2;4:g3">import 'dart:convert';
+
+import 'package:flutter/material.dart';
+import 'package:http/http.dart' as http;</pre>
         </div>
       </div>
-      <div class="explain stagger">
-        <article class="card" style="display:grid; grid-template-columns:auto 1fr; gap:.4cqw 1.2cqw; align-items:center;">
-          <span class="itile" style="grid-row: span 2;"><svg class="ico"><use href="#i-package"/></svg></span>
-          <h3><code>http</code> <span class="muted" style="font-weight:500;">^1.6.0</span></h3>
-          <p class="small">Sends HTTP requests (GET, POST, …) and gives you the status code, the headers and the body. Made by the Dart team.</p>
-        </article>
-        <div class="defs">
-          <div class="def"><code>as http</code><span>gives the package a short name: we write <code>http.get(...)</code>, so it is clear where <code>get</code> comes from</span></div>
-          <div class="def"><code>dart:convert</code><span>has <code>jsonDecode</code>: built into Dart, no install</span></div>
-        </div>
-        <div class="callout callout--warn"><svg class="ico"><use href="#i-alert"/></svg><div>The import is still underlined in red? Stop and re-run the app, or run <code>flutter pub get</code>.</div></div>
+      <div class="explain">
+        <p class="mini-h">Line by line</p>
+<div class="lines stagger"><div class="line" style="--c:#13B9FD;"><b>1</b><span><code>dart:convert</code> gives us <code>jsonDecode</code>, to read JSON. Built into Dart: no install.</span></div><div class="line" style="--c:#FFC857;"><b>3</b><span>Flutter's widgets: <code>Text</code>, <code>ListView</code>, <code>Scaffold</code>…</span></div><div class="line" style="--c:#4ADE80;"><b>4</b><span>The <code>http</code> package. <code>as http</code> gives it a short name, so we write <code>http.get(...)</code>.</span></div></div>
+        <div class="callout callout--info"><svg class="ico"><use href="#i-shield"/></svg><div><b>Android release APK:</b> add <code>&lt;uses-permission android:name="android.permission.INTERNET" /&gt;</code> in <code>android/app/src/main/AndroidManifest.xml</code>.</div></div>
+        <div class="callout callout--warn"><svg class="ico"><use href="#i-alert"/></svg><div>The import is still red? Stop and re-run the app, or run <code>flutter pub get</code>.</div></div>
       </div>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p>Run the command in the VS Code terminal and show the new line in <code>pubspec.yaml</code>. If the editor still underlines the import in red, stop and re-run the app (or run <code>flutter pub get</code>).</p></aside>
+  <aside class="notes"><p>Run the command in the VS Code terminal and show the new line in <code>pubspec.yaml</code>. Flutter puts the INTERNET permission only in the debug and profile manifests, so a release APK needs the line in the main manifest.</p></aside>
 </section>
 
-<!-- 11 · INTERNET permission -->
+<!-- 12 · Step 2 · Team model -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
-      <p class="kicker">Setup · 2 of 2</p>
-      <h2 class="title">Permission to use the internet</h2>
+      <p class="kicker">Step 2 · The model</p>
+      <h2 class="title">Build a <code>Team</code> class</h2>
+      <p class="lead">Flutter gets confused by raw text. A <b>Team</b> class gives the data a safe shape, and <code>fromJson</code> <b>translates</b> the JSON into real Dart variables.</p>
     </header>
-    <div class="body" style="grid-template-columns: 1.12fr .88fr; gap:2.2cqw; align-items:start;">
-      <div class="side">
-        <div class="term code code--sm">
-          <div class="term__bar"><i></i><i></i><i></i><span>AndroidManifest.xml</span><span class="grow"></span><span>the main one</span></div>
-<pre class="hl" data-hl="3" style="font-size:.95cqw;">&lt;!-- android/app/src/main/AndroidManifest.xml --&gt;
-&lt;manifest xmlns:android="http://schemas.android.com/apk/res/android"&gt;
-    &lt;uses-permission android:name="android.permission.INTERNET" /&gt;
-
-    &lt;application
-        ...</pre>
-        </div>
-        <div class="card tree tree--wide" style="font-size:1.12cqw;">
-          <div class="row"><span><span class="d">android/app/src/</span></span><span class="note"></span></div>
-          <div class="row"><span><span class="g">├─ </span><span class="f">debug/AndroidManifest.xml</span></span><span class="note">INTERNET ✓ (flutter run)</span></div>
-          <div class="row"><span><span class="g">├─ </span><span class="f">profile/AndroidManifest.xml</span></span><span class="note">INTERNET ✓</span></div>
-          <div class="row is-star"><span><span class="g">└─ </span><span class="f">main/AndroidManifest.xml</span></span><span class="note">release APK: add it here</span></div>
-        </div>
-      </div>
-      <div class="explain stagger">
-        <div class="callout callout--ok"><svg class="ico"><use href="#i-check-circle"/></svg><div><b>Android:</b> put this line in the <b>main</b> manifest, above <code>&lt;application&gt;</code>.</div></div>
-        <div class="say" style="font-size:1.3cqw;"><p><b>Why debug works without it:</b> Flutter puts INTERNET in <code>src/debug/</code> and <code>src/profile/</code> only (hot reload needs it). A <b>release</b> APK uses only <code>src/main/</code>, so without the line: no internet.</p></div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-apple"/></svg><div><b>iOS:</b> nothing to add for <code>https://</code> URLs.</div></div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-laptop"/></svg><div><b>macOS desktop only:</b> in <code>macos/Runner/DebugProfile.entitlements</code> <b>and</b> <code>Release.entitlements</code> add <code>&lt;key&gt;com.apple.security.network.client&lt;/key&gt;&lt;true/&gt;</code>.</div></div>
-      </div>
-    </div>
-    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
-  </div></div>
-  <aside class="notes"><p>Open <code>android/app/src/debug/AndroidManifest.xml</code> and read its comment ("required for development… hot reload"). Classic story: "it works on my phone with <code>flutter run</code>, but the APK I sent to my friend shows no data". Add the line once now and forget about it.</p><p>Always use <code>https://</code>: Android and iOS block plain <code>http://</code> by default.</p></aside>
-</section>
-
-<!-- 12 · Future -->
-<section class="slide">
-  <div class="canvas"><div class="frame">
-    <header class="head">
-      <p class="kicker">Async · 1 of 2</p>
-      <h2 class="title"><code>Future</code>: a value that comes later</h2>
-      <p class="lead">Some jobs take time: downloading, reading a file, waiting for a server. A <b>Future</b> is a promise: “I don't have the value yet, but I will.”</p>
-    </header>
-    <div class="body" style="grid-template-rows: auto auto; align-content:start; gap:1.8cqw;">
-      <div class="chain stagger">
-        <article class="card"><span class="itile"><svg class="ico"><use href="#i-user"/></svg></span><h3>1 · You order</h3><p>at the counter of the restaurant</p></article>
-        <div class="arrow-mid"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
-        <article class="card card--hl"><span class="itile"><svg class="ico"><use href="#i-bell-ring"/></svg></span><h3>2 · You get a buzzer</h3><p>the <b>Future</b>. You sit down and do other things.</p></article>
-        <div class="arrow-mid"><svg class="ico"><use href="#i-arrow-right"/></svg></div>
-        <article class="card"><span class="itile" style="background:rgba(74,222,128,.13); color:var(--ok);"><svg class="ico"><use href="#i-coffee"/></svg></span><h3>3 · It buzzes</h3><p>the food is ready: now you have the <b>value</b></p></article>
-      </div>
-      <div style="display:grid; grid-template-columns: 1.1fr .9fr; gap:2.2cqw; align-items:start;">
-        <div class="term code code--lg">
-          <div class="term__bar"><i></i><i></i><i></i><span>lib/pages/future_demo_page.dart</span></div>
-<pre class="hl">// A pretend slow job: 3 seconds, then a String.
-Future&lt;String&gt; makeTea() async {
-  await Future.delayed(const Duration(seconds: 3));
-  return 'Your tea is ready';
-}</pre>
-        </div>
-        <div class="explain">
-          <div class="defs stagger">
-            <div class="def"><code>Future&lt;String&gt;</code><span>a String, later</span></div>
-            <div class="def"><code>Future&lt;List&lt;dynamic&gt;&gt;</code><span>a list, later</span></div>
-            <div class="def"><code>Future&lt;void&gt;</code><span>“done” later, no value</span></div>
-          </div>
-          <div class="callout callout--info"><svg class="ico"><use href="#i-bell-ring"/></svg><div><code>http.get(...)</code> gives us a buzzer too: a <code>Future&lt;Response&gt;</code>.</div></div>
-        </div>
-      </div>
-    </div>
-    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
-  </div></div>
-  <aside class="notes"><p>This is the students' first time with <code>Future</code>. Stay on the buzzer picture: the buzzer is not the food, it is a promise of food. <code>http.get(...)</code> also gives us a buzzer: a <code>Future&lt;Response&gt;</code>.</p></aside>
-</section>
-
-<!-- 13 · async and await -->
-<section class="slide">
-  <div class="canvas"><div class="frame">
-    <header class="head">
-      <p class="kicker">Async · 2 of 2</p>
-      <h2 class="title"><code>async</code> and <code>await</code>: wait without freezing</h2>
-    </header>
-    <div class="body" style="grid-template-columns: 1.3fr .7fr; grid-template-rows: auto auto; gap:1.5cqw 2.2cqw; align-content:start;">
+    <div class="body walk" style="grid-template-columns: 1.08fr .92fr;">
       <div class="term code">
-        <div class="term__bar"><i></i><i></i><i></i><span>lib/pages/future_demo_page.dart</span></div>
-<pre class="hl" data-groups="2,4:g1;3:g2;9:g3">Future&lt;void&gt; orderTea() async {
-  debugPrint('1. I ordered tea');
-  final tea = await makeTea(); // wait here, but the app keeps running
-  debugPrint('3. $tea');
-}
+        <div class="term__bar"><i></i><i></i><i></i><span>lib/main.dart</span><span class="grow"></span><span>the model</span></div>
+<pre class="hl" data-groups="1:g1;2-4:g2;6:g3;9:g4;10-14:g5">class Team {
+  final int id;
+  final String city;
+  final String fullName;
 
-// In the button:
-orderTea();
-debugPrint('2. Meanwhile, the app keeps working');</pre>
-      </div>
-      <div class="explain stagger">
-        <div class="defs">
-          <div class="def"><code>async</code><span>on a function = “this function may wait”. It always returns a <code>Future</code>.</span></div>
-          <div class="def"><code>await</code><span>= “pause <b>this function</b> here until the Future is done”. The rest of the app keeps running.</span></div>
-        </div>
-        <div class="term">
-          <div class="term__bar"><i></i><i></i><i></i><span>Debug Console</span></div>
-          <pre style="font-size:1.05cqw;">1. I ordered tea
-<span class="t-ok">2. Meanwhile, the app keeps working</span>
-3. Your tea is ready <span class="t-dim">(3 s later)</span></pre>
-        </div>
-      </div>
-      <div class="card tl" style="grid-column: 1 / -1;">
-        <div class="tl__row">
-          <div class="tl__name">screen<small>taps, frames, spinner</small></div>
-          <div class="tl__track">
-            <div class="tl__frames"></div>
-            <span class="tl__ev" style="--x:2%;"><span class="tl__tap"><svg class="ico"><use href="#i-mouse"/></svg></span></span>
-            <span class="tl__ev" style="--x:7%;"><span class="tl__dot" style="--c:#16A34A;">2</span></span>
-            <span class="tl__pill"><svg class="ico"><use href="#i-loader"/></svg>a new frame every 1/60 s · the spinner keeps turning</span>
-          </div>
-        </div>
-        <div class="tl__row">
-          <div class="tl__name">orderTea()<small>your function</small></div>
-          <div class="tl__track">
-            <span class="tl__ev" style="--x:4.5%;"><span class="tl__dot">1</span></span>
-            <div class="tl__wait"><span>await · waiting… 3 s</span></div>
-            <span class="tl__ev" style="--x:97%;"><span class="tl__dot">3</span></span>
-          </div>
-        </div>
-        <div class="tl__axis"><span style="--x:2%;">0 s</span><span style="--x:33.7%;">1 s</span><span style="--x:65.3%;">2 s</span><span style="--x:97%;">3 s</span></div>
-      </div>
-    </div>
-    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
-  </div></div>
-  <aside class="notes"><p>Run Demo 1: the console shows 1, 2, 3, and the spinner never stops while we wait. Without <code>async</code>/<code>await</code>, a 3-second wait would freeze the screen (no taps, no animation) and Android may show "App isn't responding".</p><p>Then remove the word <code>await</code> (and print <code>tea</code> directly): line 3 prints <code>Instance of 'Future&lt;String&gt;'</code> at once. Put it back.</p></aside>
-</section>
+  Team({required this.id, required this.city, required this.fullName});
 
-<!-- 14 · First GET request -->
-<section class="slide">
-  <div class="canvas"><div class="frame">
-    <header class="head">
-      <p class="kicker">Demo · The Posts page</p>
-      <h2 class="title">Your first GET request</h2>
-    </header>
-    <div class="body walk" style="grid-template-columns: 1.2fr .8fr;">
-      <div class="term code">
-        <div class="term__bar"><i></i><i></i><i></i><span>lib/pages/posts_page.dart</span><span class="grow"></span><span>at the top</span></div>
-<pre class="hl" data-groups="2:g1;3:g2;5:g3;6:g4;8:g5">Future&lt;List&lt;dynamic&gt;&gt; fetchPosts() async {
-  final url = Uri.parse('https://jsonplaceholder.typicode.com/posts');
-  final response = await http.get(url);
-
-  if (response.statusCode == 200) {
-    return jsonDecode(response.body) as List&lt;dynamic&gt;;
-  } else {
-    throw Exception('Failed to load posts (${response.statusCode})');
+  // Translate JSON text into a real Dart object
+  factory Team.fromJson(Map&lt;String, dynamic&gt; json) {
+    return Team(
+      id: json['id'],
+      city: json['city'],
+      fullName: json['full_name'],
+    );
   }
 }</pre>
       </div>
       <div class="explain">
-        <div class="legend-groups stagger">
-          <div class="lg" style="--c:#13B9FD;"><span class="n">1</span><b><code>Uri.parse</code></b><span>turns the text into a URL object (<code>http.get</code> needs a <code>Uri</code>, not a <code>String</code>)</span></div>
-          <div class="lg" style="--c:#FFC857;"><span class="n">2</span><b><code>await http.get(url)</code></b><span>send the GET request and wait for the response</span></div>
-          <div class="lg" style="--c:#4ADE80;"><span class="n">3</span><b><code>statusCode == 200</code></b><span>only then use the body</span></div>
-          <div class="lg" style="--c:#C792EA;"><span class="n">4</span><b><code>jsonDecode(response.body)</code></b><span>JSON text → a Dart <code>List</code></span></div>
-          <div class="lg" style="--c:#F87171;"><span class="n">5</span><b><code>throw</code></b><span>stop and report a problem (the screen will show it)</span></div>
-        </div>
+        <p class="mini-h">Line by line</p>
+<div class="lines stagger"><div class="line" style="--c:#13B9FD;"><b>1</b><span><code>class Team</code>: a blueprint for <b>one</b> team.</span></div><div class="line" style="--c:#FFC857;"><b>2–4</b><span>Three boxes for the values we keep. <code>final</code> = filled once, never changed.</span></div><div class="line" style="--c:#4ADE80;"><b>6</b><span>The constructor: makes a <code>Team</code>. <code>required</code> = you must give all three.</span></div><div class="line" style="--c:#C792EA;"><b>9</b><span><code>fromJson</code> gets one JSON map from the server…</span></div><div class="line" style="--c:#F87171;"><b>10–14</b><span>…and builds a <code>Team</code> from it: the JSON key <code>'full_name'</code> goes into the field <code>fullName</code>.</span></div></div>
       </div>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p>Do Demo 2 first (one post, one button) so students see <code>response.statusCode</code> and <code>response.body</code> printed in the Debug Console. Then write <code>fetchPosts()</code> together at the top of <code>posts_page.dart</code>.</p></aside>
+  <aside class="notes"><p>The JSON key is <code>full_name</code> (snake_case); the Dart field is <code>fullName</code> (camelCase). <code>fromJson</code> is the one place that knows the JSON names. Later, <code>team.fullName</code> is checked by the editor, but <code>json['full_name']</code> is not, so a typo can only happen here.</p></aside>
 </section>
 
-<!-- 15 · FutureBuilder -->
+<!-- 13 · Step 3 · fetchTeams() -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
-      <p class="kicker">Show it · 1 of 2</p>
-      <h2 class="title"><code>FutureBuilder</code>: a widget that waits</h2>
+      <p class="kicker">Step 3 · The request</p>
+      <h2 class="title">Download the teams: <code>fetchTeams()</code></h2>
+      <p class="lead">Downloading takes time. <b>async</b> and <b>await</b> let us wait for the answer <b>without freezing</b> the app.</p>
     </header>
-    <div class="body" style="grid-template-columns: 1fr auto; gap:2cqw; align-items:start;">
-      <div class="side">
-        <div class="term code">
-          <div class="term__bar"><i></i><i></i><i></i><span>lib/pages/posts_page.dart</span><span class="grow"></span><span>_PostsPageState</span></div>
-<pre class="hl" data-groups="4,8:g1;10-12:g2;13-15:g5">@override
-void initState() {
-  super.initState();
-  _postsFuture = fetchPosts(); // start the request once
-}
-
-body: FutureBuilder&lt;List&lt;dynamic&gt;&gt;(
-  future: _postsFuture,
-  builder: (context, snapshot) {
-    if (snapshot.connectionState == ConnectionState.waiting) {
-      return const Center(child: CircularProgressIndicator());
-    }
-    if (snapshot.hasError) {
-      return Center(child: Text('Error: ${snapshot.error}'));
-    }</pre>
-        </div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-info"/></svg><div>The Future is kept in a field of the State: <code>late final Future&lt;List&lt;dynamic&gt;&gt; _postsFuture;</code></div></div>
-      </div>
-      <div class="side" style="width:36cqw;">
-        <div class="phones stagger" style="gap:1.3cqw;">
-          <div class="ph-col"><span class="badge badge--warm badge--code">waiting</span>
-            <div class="ph" style="--pw:10.8cqw;">
-              <div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div>
-                <div class="appbar" style="--ab:#FBF8FF;">Posts</div>
-                <div class="pbody"><div class="m-spin"></div></div>
-              </div>
-            </div>
-          </div>
-          <div class="ph-col"><span class="badge badge--bad badge--code">hasError</span>
-            <div class="ph" style="--pw:10.8cqw;">
-              <div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div>
-                <div class="appbar" style="--ab:#FBF8FF;">Posts</div>
-                <div class="pbody"><div class="m-error">Error: Exception: Failed to load posts (404)</div></div>
-              </div>
-            </div>
-          </div>
-          <div class="ph-col"><span class="badge badge--ok badge--code">hasData</span>
-            <div class="ph" style="--pw:10.8cqw;">
-              <div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div>
-                <div class="appbar" style="--ab:#FBF8FF;">Posts</div>
-                <div class="m-list"><div class="m-tile"><span class="m-cav">1</span><div><span class="m-tt">sunt aut facere repellat provident occaecati excepturi optio reprehenderit</span><span class="m-st">quia et suscipit
-suscipit recusandae consequuntur expedita et cum
-reprehenderit molestiae ut ut quas totam
-nostrum rerum est autem sunt rem eveniet architecto</span></div></div><div class="m-tile"><span class="m-cav">2</span><div><span class="m-tt">qui est esse</span><span class="m-st">est rerum tempore vitae
-sequi sint nihil reprehenderit dolor beatae ea dolores neque
-fugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis
-qui aperiam non debitis possimus qui neque nisi nulla</span></div></div><div class="m-tile"><span class="m-cav">3</span><div><span class="m-tt">ea molestias quasi exercitationem repellat qui ipsa sit aut</span><span class="m-st">et iusto sed quo iure
-voluptatem occaecati omnis eligendi aut ad
-voluptatem doloribus vel accusantium quis pariatur
-molestiae porro eius odio et labore et velit aut</span></div></div><div class="m-tile"><span class="m-cav">4</span><div><span class="m-tt">eum et est occaecati</span><span class="m-st">ullam et saepe reiciendis voluptatem adipisci
-sit amet autem assumenda provident rerum culpa
-quis hic commodi nesciunt rem tenetur doloremque ipsam iure
-quis sunt voluptatem rerum illo velit</span></div></div><div class="m-tile"><span class="m-cav">5</span><div><span class="m-tt">nesciunt quas odio</span><span class="m-st">repudiandae veniam quaerat sunt sed
-alias aut fugiat sit autem sed est
-voluptatem omnis possimus esse voluptatibus quis
-est aut tenetur dolor neque</span></div></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="defs" style="gap:.6cqw;">
-          <div class="def" style="font-size:1.18cqw;"><code>initState()</code><span>runs <b>once</b> when the page is created; <code>build()</code> runs many times</span></div>
-          <div class="def" style="font-size:1.18cqw;"><code>snapshot</code><span>a photo of the Future right now: <code>connectionState</code> <code>waiting</code> → <code>done</code> · <code>hasError</code> / <code>error</code> · <code>hasData</code> / <code>data</code></span></div>
-        </div>
-      </div>
-    </div>
-    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
-  </div></div>
-  <aside class="notes"><p><code>FutureBuilder</code> rebuilds itself when the Future finishes, so we don't call <code>setState</code>. Never write <code>future: fetchPosts()</code> inside <code>build()</code>: every rebuild (hot reload, rotating the phone) would start a new request. <code>late</code> means "I will give it a value before I use it" (in <code>initState</code>).</p></aside>
-</section>
-
-<!-- 16 · ListView.builder -->
-<section class="slide">
-  <div class="canvas"><div class="frame">
-    <header class="head">
-      <p class="kicker">Show it · 2 of 2</p>
-      <h2 class="title">Show the posts with <code>ListView.builder</code></h2>
-    </header>
-    <div class="body" style="grid-template-columns: 1.35fr 1fr auto; gap:2cqw; align-items:start;">
+    <div class="body walk" style="grid-template-columns: 1.15fr .85fr;">
       <div class="term code code--sm">
-        <div class="term__bar"><i></i><i></i><i></i><span>builder: (context, snapshot) { … }</span><span class="grow"></span><span>continued</span></div>
-<pre class="hl" data-start="16" data-groups="19:g3;23:g1;25-27:g2">    if (!snapshot.hasData) {
-      return const Center(child: Text('No posts found'));
-    }
-    final posts = snapshot.data!;
-    return ListView.builder(
-      itemCount: posts.length,
-      itemBuilder: (context, index) {
-        final post = posts[index] as Map&lt;String, dynamic&gt;;
-        return ListTile(
-          leading: CircleAvatar(child: Text('${post['id']}')),
-          title: Text(post['title']),
-          subtitle: Text(post['body'], maxLines: 2),
-        );
-      },
-    );</pre>
+        <div class="term__bar"><i></i><i></i><i></i><span>lib/main.dart</span><span class="grow"></span><span>the request</span></div>
+<pre class="hl" data-groups="2:g1;4:g2;5:g3;8:g4;11-12:g5;15:g3">// Your free key from balldontlie.io
+const apiKey = 'YOUR_API_KEY';
+
+Future&lt;List&lt;Team&gt;&gt; fetchTeams() async {
+  final url = Uri.parse('https://api.balldontlie.io/v1/teams');
+
+  // Send the request and wait for the answer
+  final response = await http.get(url, headers: {'Authorization': apiKey});
+
+  // Turn the JSON text into a Dart Map
+  final decodedData = jsonDecode(response.body);
+  final List teamsList = decodedData['data'];
+
+  // Build a Team for each item, then return the list
+  return teamsList.map((item) =&gt; Team.fromJson(item)).toList();
+}</pre>
       </div>
       <div class="explain">
-        <div class="legend-groups stagger">
-          <div class="lg" style="--c:#4ADE80;"><span class="n">1</span><b>The data</b><span><code>snapshot.data!</code> is the list of 100 posts</span></div>
-          <div class="lg" style="--c:#13B9FD;"><span class="n">2</span><b>Each item is a map</b><span><code>posts[index] as Map&lt;String, dynamic&gt;</code></span></div>
-          <div class="lg" style="--c:#FFC857;"><span class="n">3</span><b>Read values by key</b><span><code>post['id']</code>, <code>post['title']</code>, <code>post['body']</code></span></div>
-        </div>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-list"/></svg><div>The same <code>ListView.builder</code> as Lecture 12: only the data source is new.</div></div>
-        <div class="callout callout--warn"><svg class="ico"><use href="#i-alert"/></svg><div>Try it: what happens if you type <code>post['titel']</code>?</div></div>
-      </div>
-      <div class="ph" style="--pw:12.5cqw;">
-        <div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div>
-          <div class="appbar" style="--ab:#FBF8FF;">Posts</div>
-          <div class="m-list"><div class="m-tile"><span class="m-cav">1</span><div><span class="m-tt">sunt aut facere repellat provident occaecati excepturi optio reprehenderit</span><span class="m-st">quia et suscipit
-suscipit recusandae consequuntur expedita et cum
-reprehenderit molestiae ut ut quas totam
-nostrum rerum est autem sunt rem eveniet architecto</span></div></div><div class="m-tile"><span class="m-cav">2</span><div><span class="m-tt">qui est esse</span><span class="m-st">est rerum tempore vitae
-sequi sint nihil reprehenderit dolor beatae ea dolores neque
-fugiat blanditiis voluptate porro vel nihil molestiae ut reiciendis
-qui aperiam non debitis possimus qui neque nisi nulla</span></div></div><div class="m-tile"><span class="m-cav">3</span><div><span class="m-tt">ea molestias quasi exercitationem repellat qui ipsa sit aut</span><span class="m-st">et iusto sed quo iure
-voluptatem occaecati omnis eligendi aut ad
-voluptatem doloribus vel accusantium quis pariatur
-molestiae porro eius odio et labore et velit aut</span></div></div><div class="m-tile"><span class="m-cav">4</span><div><span class="m-tt">eum et est occaecati</span><span class="m-st">ullam et saepe reiciendis voluptatem adipisci
-sit amet autem assumenda provident rerum culpa
-quis hic commodi nesciunt rem tenetur doloremque ipsam iure
-quis sunt voluptatem rerum illo velit</span></div></div><div class="m-tile"><span class="m-cav">5</span><div><span class="m-tt">nesciunt quas odio</span><span class="m-st">repudiandae veniam quaerat sunt sed
-alias aut fugiat sit autem sed est
-voluptatem omnis possimus esse voluptatibus quis
-est aut tenetur dolor neque</span></div></div></div>
-        </div>
+        <p class="mini-h">Line by line</p>
+<div class="lines stagger"><div class="line" style="--c:#13B9FD;"><b>2</b><span>Your API key. Never push a real key to a public GitHub repo.</span></div><div class="line" style="--c:#FFC857;"><b>4</b><span><code>Future&lt;List&lt;Team&gt;&gt;</code> = “a list of teams, <b>later</b>”. <code>async</code> = this function may wait.</span></div><div class="line" style="--c:#4ADE80;"><b>5</b><span><code>Uri.parse</code>: the text becomes a URL object.</span></div><div class="line" style="--c:#C792EA;"><b>8</b><span><code>await http.get</code>: send the request <b>with the key</b> and wait for the answer.</span></div><div class="line" style="--c:#F87171;"><b>11–12</b><span><code>jsonDecode</code>: JSON text → a Map. Then take the list inside <code>'data'</code>.</span></div><div class="line" style="--c:#4ADE80;"><b>15</b><span>Turn every map into a <code>Team</code>, and give back the list.</span></div></div>
       </div>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p>This is the <code>ListView.builder</code> from Lecture 12; only the data source is new. <code>maxLines: 2</code> keeps each tile short.</p><p>Ask: what happens if we type <code>post['titel']</code>? (The app crashes when it runs: "type 'Null' is not a subtype of type 'String'". Lecture 22 fixes this with models.)</p></aside>
+  <aside class="notes"><p>This is the code from the NBA slides, plus one thing this API really needs: the key in the <code>Authorization</code> header (without it the server answers 401 "Unauthorized").</p><p><code>await</code> pauses only this function; the rest of the app keeps drawing frames, so nothing freezes.</p></aside>
 </section>
 
-<!-- 17 · Summary + Questions -->
+<!-- 14 · Step 4 · the page and setState -->
+<section class="slide">
+  <div class="canvas"><div class="frame">
+    <header class="head">
+      <p class="kicker">Step 4 · The page</p>
+      <h2 class="title">A list that starts empty, then <code>setState</code></h2>
+      <p class="lead">The teams live in a <b>list</b> that starts empty. <code>setState</code> fills it when the download is done.</p>
+    </header>
+    <div class="body walk" style="grid-template-columns: 1.08fr .92fr;">
+      <div class="term code code--sm">
+        <div class="term__bar"><i></i><i></i><i></i><span>lib/main.dart</span><span class="grow"></span><span>the page</span></div>
+<pre class="hl" data-groups="1:g1;9:g2;12-15:g3;17-18:g4;19-21:g5">class TeamsPage extends StatefulWidget {
+  const TeamsPage({super.key});
+
+  @override
+  State&lt;TeamsPage&gt; createState() =&gt; _TeamsPageState();
+}
+
+class _TeamsPageState extends State&lt;TeamsPage&gt; {
+  List&lt;Team&gt; teams = []; // empty at the start
+
+  @override
+  void initState() {
+    super.initState();
+    getTeams(); // start downloading when the page opens
+  }
+
+  Future&lt;void&gt; getTeams() async {
+    final result = await fetchTeams();
+    setState(() {
+      teams = result; // the list is full: draw the screen again
+    });
+  }</pre>
+      </div>
+      <div class="explain">
+        <p class="mini-h">Line by line</p>
+<div class="lines stagger"><div class="line" style="--c:#13B9FD;"><b>1</b><span>A <code>StatefulWidget</code> (Lecture 09): its data can change.</span></div><div class="line" style="--c:#FFC857;"><b>9</b><span><code>teams</code>: our list of teams. <b>Empty</b> at the start.</span></div><div class="line" style="--c:#4ADE80;"><b>12–15</b><span><code>initState</code> runs <b>once</b>, when the page opens: start the download.</span></div><div class="line" style="--c:#C792EA;"><b>17–18</b><span><code>getTeams</code> waits for <code>fetchTeams()</code> to bring the teams.</span></div><div class="line" style="--c:#F87171;"><b>19–21</b><span><code>setState</code>: put the teams in the list and <b>draw the screen again</b>.</span></div></div>
+        <div class="flowline"><span>page opens</span><i>→</i><span>list is empty</span><i>→</i><span>download</span><i>→</i><span><code>setState</code></span><i>→</i><span>list is full</span></div>
+      </div>
+    </div>
+    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
+  </div></div>
+  <aside class="notes"><p>This is the same <code>setState</code> as the counter in Lecture 09: change the data inside <code>setState</code>, and Flutter runs <code>build()</code> again. Here the data is a whole list of teams.</p><p>Why <code>initState</code> and not <code>build</code>? <code>build</code> runs many times (every <code>setState</code>, every hot reload); we want to download only once.</p></aside>
+</section>
+
+<!-- 15 · Step 5 · ListView.builder -->
+<section class="slide">
+  <div class="canvas"><div class="frame">
+    <header class="head">
+      <p class="kicker">Step 5 · Show it</p>
+      <h2 class="title">Show the teams with <code>ListView.builder</code></h2>
+      <p class="lead">The same <b>ListView.builder</b> as Lecture 12. The only new thing: the rows come from our <code>teams</code> list.</p>
+    </header>
+    <div class="body" style="grid-template-columns: 1.15fr .85fr auto; gap:1.8cqw; align-items:start;">
+      <div class="term code">
+        <div class="term__bar"><i></i><i></i><i></i><span>lib/main.dart</span><span class="grow"></span><span>build()</span></div>
+<pre class="hl" data-start="24" data-groups="27:g1;28:g2;29:g3;30:g4;31-33:g5">  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('NBA Teams')),
+      body: ListView.builder(
+        itemCount: teams.length,
+        itemBuilder: (context, index) {
+          final team = teams[index];
+          return ListTile(
+            title: Text(team.fullName),
+          );
+        },
+      ),
+    );
+  }
+}</pre>
+      </div>
+      <div class="explain">
+        <p class="mini-h">Line by line</p>
+<div class="lines stagger"><div class="line" style="--c:#13B9FD;"><b>27</b><span>The title bar at the top: “NBA Teams”.</span></div><div class="line" style="--c:#FFC857;"><b>28</b><span><code>ListView.builder</code>: a scrolling list that builds its rows.</span></div><div class="line" style="--c:#4ADE80;"><b>29</b><span><code>itemCount</code>: how many rows? The number of teams.</span></div><div class="line" style="--c:#C792EA;"><b>30</b><span><code>itemBuilder</code> runs once for every row; <code>index</code> is 0, 1, 2…</span></div><div class="line" style="--c:#F87171;"><b>31–33</b><span>Take the team of this row and show its name in a <code>ListTile</code>.</span></div></div>
+      </div>
+      <div class="ph" style="--pw:12cqw;"><div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div><div class="appbar" style="--ab:#FBF8FF;">NBA Teams</div><div class="m-list"><div class="m-tile m-tile--plain"><div><span class="m-tt">Atlanta Hawks</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Boston Celtics</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Brooklyn Nets</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Charlotte Hornets</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Chicago Bulls</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Cleveland Cavaliers</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Dallas Mavericks</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Denver Nuggets</span></div></div></div></div></div>
+    </div>
+    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
+  </div></div>
+  <aside class="notes"><p>Ask: "If there are 30 teams, how many times does <code>itemBuilder</code> run?" (Once for every row you can see, then more as you scroll: it builds rows only when they are needed.) <code>team.fullName</code> is a real field of our <code>Team</code> class, so the editor catches typos.</p></aside>
+</section>
+
+<!-- 16 · Step 6 · spinner while empty -->
+<section class="slide">
+  <div class="canvas"><div class="frame">
+    <header class="head">
+      <p class="kicker">Step 6 · While we wait</p>
+      <h2 class="title">A spinner while the list is empty</h2>
+      <p class="lead">The download takes a moment. While <code>teams</code> is still empty, we show a loading spinner instead of an empty screen.</p>
+    </header>
+    <div class="body" style="grid-template-columns: 1fr .82fr; gap:2.4cqw; align-items:center;">
+      <div class="side">
+        <div class="term code code--lg">
+          <div class="term__bar"><i></i><i></i><i></i><span>lib/main.dart</span><span class="grow"></span><span>body:</span></div>
+<pre class="hl" data-groups="1:g1;2:g2;3:g3">body: teams.isEmpty
+    ? const Center(child: CircularProgressIndicator())
+    : ListView.builder(
+        itemCount: teams.length,
+        // ...the same as the last slide
+      ),</pre>
+        </div>
+        <p class="mini-h">Line by line</p>
+<div class="lines stagger"><div class="line" style="--c:#13B9FD;"><b>1</b><span>Is the list still empty? (<code>?</code> = “if yes”)</span></div><div class="line" style="--c:#FFC857;"><b>2</b><span>Yes: show a spinner in the middle of the screen.</span></div><div class="line" style="--c:#4ADE80;"><b>3</b><span>No (<code>:</code> = “else”): show the list.</span></div></div>
+      </div>
+      <div class="side" style="gap:1.2cqw;">
+        <div class="phones" style="gap:1.4cqw;">
+          <div class="ph-col"><span class="badge badge--warm">teams is empty</span><div class="ph" style="--pw:11cqw;"><div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div><div class="appbar" style="--ab:#FBF8FF;">NBA Teams</div><div class="pbody"><div class="m-spin"></div></div></div></div></div>
+          <div class="ph-col"><span class="badge badge--ok">after setState</span><div class="ph" style="--pw:11cqw;"><div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div><div class="appbar" style="--ab:#FBF8FF;">NBA Teams</div><div class="m-list"><div class="m-tile m-tile--plain"><div><span class="m-tt">Atlanta Hawks</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Boston Celtics</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Brooklyn Nets</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Charlotte Hornets</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Chicago Bulls</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Cleveland Cavaliers</span></div></div></div></div></div></div>
+        </div>
+        <div class="callout callout--warn"><svg class="ico"><use href="#i-alert"/></svg><div>Wrong key? The spinner never stops. Read the error in the <b>Debug Console</b>.</div></div>
+      </div>
+    </div>
+    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
+  </div></div>
+  <aside class="notes"><p><code>condition ? a : b</code> is a short if/else that gives back a widget. When <code>setState</code> fills the list, <code>build()</code> runs again, <code>teams.isEmpty</code> is now false, and the list appears.</p><p>With a wrong key, <code>fetchTeams()</code> fails, the list stays empty and the spinner keeps turning; the Debug Console shows the error. Handling errors nicely is part of Lecture 22.</p></aside>
+</section>
+
+<!-- 17 · The whole file -->
+<section class="slide">
+  <div class="canvas"><div class="frame">
+    <header class="head">
+      <p class="kicker">The whole file</p>
+      <h2 class="title"><code>lib/main.dart</code> from top to bottom</h2>
+      <p class="lead">One file, six parts, in this order. Part 5 starts the app.</p>
+    </header>
+    <div class="body" style="grid-template-columns: .95fr 1.05fr; gap:2.6cqw; align-items:start;">
+      <div class="filemap stagger">
+        <div class="fm"><b>1</b><span><code>import</code> lines</span><small>slide 11</small></div>
+        <div class="fm"><b>2</b><span><code>const apiKey</code></span><small>slide 13</small></div>
+        <div class="fm"><b>3</b><span><code>class Team</code> + <code>fromJson</code></span><small>slide 12</small></div>
+        <div class="fm"><b>4</b><span><code>fetchTeams()</code></span><small>slide 13</small></div>
+        <div class="fm fm--hl"><b>5</b><span><code>main()</code> + <code>MyApp</code></span><small>this slide</small></div>
+        <div class="fm"><b>6</b><span><code>TeamsPage</code>: the list, <code>setState</code>, <code>ListView.builder</code></span><small>slides 14–16</small></div>
+      </div>
+      <div class="side">
+        <div class="term code code--sm">
+          <div class="term__bar"><i></i><i></i><i></i><span>lib/main.dart</span><span class="grow"></span><span>part 5</span></div>
+<pre class="hl" data-groups="1-3:g1;5:g2;12:g3">void main() {
+  runApp(const MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  const MyApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return const MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: TeamsPage(),
+    );
+  }
+}</pre>
+        </div>
+<div class="lines stagger"><div class="line" style="--c:#13B9FD;"><b>1–3</b><span><code>main()</code>: where the app starts. It runs <code>MyApp</code>.</span></div><div class="line" style="--c:#FFC857;"><b>5</b><span><code>MyApp</code>: the whole app, a <code>MaterialApp</code>.</span></div><div class="line" style="--c:#4ADE80;"><b>12</b><span><code>home: TeamsPage()</code>: the first page we see.</span></div></div>
+      </div>
+    </div>
+    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
+  </div></div>
+  <aside class="notes"><p>The whole file is about 95 lines and was checked with <code>flutter analyze</code> (Flutter 3.47.8, http 1.6.0): no issues. Students can type it in this order, or copy it from the course site.</p></aside>
+</section>
+
+<!-- 18 · Preview: the finished app -->
+<section class="slide">
+  <div class="canvas"><div class="frame">
+    <header class="head">
+      <p class="kicker">Preview · the finished app</p>
+      <h2 class="title">Run it: the NBA Teams app</h2>
+    </header>
+    <div class="body" style="grid-template-columns: auto 1fr; gap:3.2cqw; align-items:center;">
+      <div class="ph" style="--pw:15cqw;"><div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div><div class="appbar" style="--ab:#FBF8FF;">NBA Teams</div><div class="m-list"><div class="m-tile m-tile--plain"><div><span class="m-tt">Atlanta Hawks</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Boston Celtics</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Brooklyn Nets</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Charlotte Hornets</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Chicago Bulls</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Cleveland Cavaliers</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Dallas Mavericks</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Denver Nuggets</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Detroit Pistons</span></div></div><div class="m-tile m-tile--plain"><div><span class="m-tt">Golden State Warriors</span></div></div></div></div></div>
+      <div class="side">
+        <ol class="steps bigsteps stagger">
+          <li><span>The page opens: <code>initState()</code> calls <code>getTeams()</code></span></li>
+          <li><span><code>teams</code> is empty, so we see a <b>spinner</b></span></li>
+          <li><span><code>fetchTeams()</code> sends the request with the key and waits</span></li>
+          <li><span>The JSON becomes <b>Team</b> objects; <code>setState</code> puts them in <code>teams</code></span></li>
+          <li><span><code>ListView.builder</code> shows every <code>team.fullName</code></span></li>
+        </ol>
+        <div class="term">
+          <div class="term__bar"><i></i><i></i><i></i><span>Terminal</span></div>
+          <pre style="font-size:1.25cqw;"><span class="t-p">$</span> flutter run</pre>
+        </div>
+        <div class="callout callout--ok"><svg class="ico"><use href="#i-check-circle"/></svg><div>The whole <code>lib/main.dart</code> was checked with <code>flutter analyze</code>: no issues.</div></div>
+      </div>
+    </div>
+    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
+  </div></div>
+  <aside class="notes"><p>Put your own key in <code>apiKey</code>, run the app and scroll the list. Then change one letter of the key and hot restart: the spinner never stops, and the Debug Console shows the error.</p></aside>
+</section>
+
+<!-- 19 · The 4-step API checklist -->
+<section class="slide">
+  <div class="canvas"><div class="frame">
+    <header class="head">
+      <p class="kicker">🎉 You did it!</p>
+      <h2 class="title">The 4-step API checklist</h2>
+      <p class="lead">Whenever you connect to an API, just follow these four steps in order:</p>
+    </header>
+    <div class="body" style="grid-template-rows: auto; align-content:center;">
+      <div class="journey stagger" style="grid-template-columns: repeat(4, 1fr); align-items:start;">
+        <div class="stop"><div class="stop__dot"><svg class="ico"><use href="#i-package"/></svg><span class="stop__n">1</span></div><h3>Install <code>http</code></h3><p>add the tool that talks to the internet</p></div>
+        <div class="stop"><div class="stop__dot"><svg class="ico"><use href="#i-braces"/></svg><span class="stop__n">2</span></div><h3>Build your model</h3><p>a class with a <code>fromJson</code> factory</p></div>
+        <div class="stop"><div class="stop__dot"><svg class="ico"><use href="#i-clock"/></svg><span class="stop__n">3</span></div><h3>Write an <code>async</code> function</h3><p>download and decode the data without freezing</p></div>
+        <div class="stop"><div class="stop__dot"><svg class="ico"><use href="#i-list"/></svg><span class="stop__n">4</span></div><h3>Show it with <code>ListView.builder</code></h3><p>fill the list with <code>setState</code>, then build the rows</p></div>
+      </div>
+    </div>
+    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
+  </div></div>
+  <aside class="notes"><p>The same four steps work for any API: weather, news, a shop. Only the URL, the keys and the model change.</p></aside>
+</section>
+
+<!-- 20 · Live demo -->
+<section class="slide">
+  <div class="canvas"><div class="frame">
+    <header class="head">
+      <p class="kicker">🏀 Live demo</p>
+      <h2 class="title">Watch it work: the real NBA API</h2>
+      <p class="lead">This panel does the <b>real thing</b>, like <code>fetchTeams()</code>: it shows a spinner while it waits, then the list of teams, or an error.</p>
+    </header>
+    <div class="body" style="grid-template-rows: auto 1fr; gap:1.2cqw; align-content:start;">
+      <div class="nba-demo__row">
+        <input id="nbaKey" class="nba-demo__key" type="password" placeholder="Paste your free balldontlie API key" autocomplete="off">
+        <button id="nbaFetch" class="nba-demo__btn" type="button">Fetch NBA Teams</button>
+      </div>
+      <div id="nbaState" class="nba-state">
+        <p class="muted">No key? Get a free one at <b>balldontlie.io</b>. The key stays in this browser tab and is <b>never</b> saved in this file. Press <b>“Fetch NBA Teams”</b> to send the request.</p>
+      </div>
+    </div>
+    <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
+  </div></div>
+  <aside class="notes"><p>Try it three times: with no key (Error), with a wrong key (Error: 401), then with your key (Waiting, then the list of teams). Typing in the box does not move the slides.</p></aside>
+</section>
+
+<!-- 21 · Summary + Questions -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
@@ -815,27 +832,27 @@ est aut tenetur dolor neque</span></div></div></div>
     <div class="body wrap">
       <article class="card card--hl">
         <h3>Today you learned</h3>
-        <ul class="checklist stagger" style="gap:2cqw; margin-top:2cqw;">
-          <li><span>An <b>API</b> is the waiter between your app and a server; REST = URLs + methods.</span></li>
-          <li><span>Request = URL, method, headers, body. Response = <b>status code</b>, headers, body.</span></li>
-          <li><span>JSON <code>{ }</code> → <code>Map&lt;String, dynamic&gt;</code>, <code>[ ]</code> → <code>List&lt;dynamic&gt;</code>, with <code>jsonDecode</code>.</span></li>
-          <li><span><code>async</code>/<code>await</code> wait for a <code>Future</code> without freezing the app.</span></li>
-          <li><span><code>http.get</code> → check <code>statusCode</code> → <code>jsonDecode</code> → show it with <code>FutureBuilder</code>.</span></li>
+        <ul class="checklist stagger" style="gap:1.6cqw; margin-top:1.6cqw;">
+          <li><span>An <b>API</b> is the waiter between your app and a server; an <b>endpoint</b> is the URL where the data lives.</span></li>
+          <li><span>Request = URL, method, headers (like <code>Authorization</code>), body. Response = <b>status code</b>, headers, body.</span></li>
+          <li><span>JSON <code>{ }</code> → <code>Map</code>, <code>[ ]</code> → <code>List</code>, with <code>jsonDecode</code>; <code>Team.fromJson</code> makes it safe.</span></li>
+          <li><span><code>async</code>/<code>await</code> wait for the answer without freezing the app.</span></li>
+          <li><span>A list that starts empty, filled with <code>setState</code>, shown with <code>ListView.builder</code>.</span></li>
         </ul>
       </article>
       <div class="side">
         <p class="mini-h">Don't forget</p>
+        <div class="callout callout--warn"><svg class="ico"><use href="#i-lock"/></svg><div>Send the API key in the <code>Authorization</code> header, and never push it to a public GitHub repo.</div></div>
         <div class="callout callout--warn"><svg class="ico"><use href="#i-shield"/></svg><div>The INTERNET permission goes in the <b>main</b> manifest, or the release APK has no internet.</div></div>
-        <div class="callout callout--warn"><svg class="ico"><use href="#i-alert"/></svg><div>Start the Future in <code>initState()</code>, not with <code>future: fetchPosts()</code> inside <code>build()</code>.</div></div>
         <div class="qa__big grad-text" style="font-size:5cqw; margin-top:1.4cqw;">Questions?</div>
       </div>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p>Go back to slide 2 and tick the goals. Remind students: INTERNET permission in the main manifest, and the future goes in <code>initState</code>.</p></aside>
+  <aside class="notes"><p>Go back to slide 2 and tick the goals. Then recite the 4-step checklist together: install http, build the model, write the async function, show it with ListView.builder.</p></aside>
 </section>
 
-<!-- 18 · Homework -->
+<!-- 22 · Homework -->
 <section class="slide">
   <div class="canvas"><div class="frame">
     <header class="head">
@@ -845,37 +862,24 @@ est aut tenetur dolor neque</span></div></div></div>
     <div class="body" style="grid-template-columns: 1fr auto; gap:3cqw; align-items:start;">
       <div class="side">
         <article class="card">
-          <ol class="steps bigsteps stagger" style="font-size:1.7cqw; gap:1.8cqw;">
-            <li><span>Only 10 posts: use <code>?_limit=10</code>.</span></li>
-            <li><span>A <b>Users</b> page: name + email from <code>/users</code>.</span></li>
-            <li><span>A <b>Todos</b> page with a check icon for <code>completed</code>.</span></li>
-            <li><span>Tap a post → a <b>details page</b> with its title and body.</span></li>
-            <li><span><b>Bonus:</b> show that post's comments from <code>/posts/{id}/comments</code>.</span></li>
+          <ol class="steps bigsteps stagger" style="font-size:1.6cqw; gap:1.6cqw;">
+            <li><span>Show the <b>city</b> under each team: <code>subtitle: Text(team.city)</code>.</span></li>
+            <li><span>Add <code>abbreviation</code> to <code>Team</code> and show it in a <code>CircleAvatar</code>.</span></li>
+            <li><span>Show how many teams in the title: <code>'NBA Teams (${teams.length})'</code>.</span></li>
+            <li><span>Tap a team → a <b>details page</b> with its full name and city.</span></li>
+            <li><span><b>Bonus:</b> a <b>Players</b> page from <code>/v1/players?search=curry</code>.</span></li>
           </ol>
         </article>
-        <div class="callout callout--info"><svg class="ico"><use href="#i-search"/></svg><div>Exercises 2 and 3 are today's code with a different URL and different keys: <b>open the URL in the browser first</b>.</div></div>
+        <div class="callout callout--info"><svg class="ico"><use href="#i-search"/></svg><div>Every exercise is the same 4 steps: look at the JSON first, then the model, the request and the list.</div></div>
       </div>
       <div class="ph-col">
-        <span class="badge">Exercise 2 · Users</span>
-        <div class="ph" style="--pw:12.5cqw;">
-          <div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div>
-            <div class="appbar" style="--ab:#FBF8FF;">Users</div>
-            <div class="m-list">
-              <div class="m-tile"><span class="m-cav">L</span><div><span class="m-tt">Leanne Graham</span><span class="m-st is-one">Sincere@april.biz</span></div></div>
-              <div class="m-tile"><span class="m-cav">E</span><div><span class="m-tt">Ervin Howell</span><span class="m-st is-one">Shanna@melissa.tv</span></div></div>
-              <div class="m-tile"><span class="m-cav">C</span><div><span class="m-tt">Clementine Bauch</span><span class="m-st is-one">Nathan@yesenia.net</span></div></div>
-              <div class="m-tile"><span class="m-cav">P</span><div><span class="m-tt">Patricia Lebsack</span><span class="m-st is-one">Julianne.OConner@kory.org</span></div></div>
-              <div class="m-tile"><span class="m-cav">C</span><div><span class="m-tt">Chelsey Dietrich</span><span class="m-st is-one">Lucio_Hettinger@annie.ca</span></div></div>
-              <div class="m-tile"><span class="m-cav">M</span><div><span class="m-tt">Mrs. Dennis Schulist</span><span class="m-st is-one">Karley_Dach@jasper.info</span></div></div>
-              <div class="m-tile"><span class="m-cav">K</span><div><span class="m-tt">Kurtis Weissnat</span><span class="m-st is-one">Telly.Hoeger@billy.biz</span></div></div>
-            </div>
-          </div>
-        </div>
+        <span class="badge">Exercises 1 + 2</span>
+        <div class="ph" style="--pw:12.5cqw;"><div class="ph__scr" style="background:#FBF8FF;"><div class="ph__island"></div><div class="appbar" style="--ab:#FBF8FF;">NBA Teams</div><div class="m-list"><div class="m-tile"><span class="m-cav">A</span><div><span class="m-tt">Atlanta Hawks</span><span class="m-st is-one">Atlanta</span></div></div><div class="m-tile"><span class="m-cav">B</span><div><span class="m-tt">Boston Celtics</span><span class="m-st is-one">Boston</span></div></div><div class="m-tile"><span class="m-cav">B</span><div><span class="m-tt">Brooklyn Nets</span><span class="m-st is-one">Brooklyn</span></div></div><div class="m-tile"><span class="m-cav">C</span><div><span class="m-tt">Charlotte Hornets</span><span class="m-st is-one">Charlotte</span></div></div><div class="m-tile"><span class="m-cav">C</span><div><span class="m-tt">Chicago Bulls</span><span class="m-st is-one">Chicago</span></div></div><div class="m-tile"><span class="m-cav">C</span><div><span class="m-tt">Cleveland Cavaliers</span><span class="m-st is-one">Cleveland</span></div></div><div class="m-tile"><span class="m-cav">D</span><div><span class="m-tt">Dallas Mavericks</span><span class="m-st is-one">Dallas</span></div></div></div></div></div>
       </div>
     </div>
     <footer class="foot"><span>Mobile App Development · Lecture 15</span><span class="num"></span></footer>
   </div></div>
-  <aside class="notes"><p>Full descriptions are in the homework section of the plan. Exercises 2 and 3 are the same code as today with a different URL and different keys: open the URL in the browser first.</p><p>Done when: 1) the last circle shows 10 · 2) 10 users, starting with Leanne Graham · 3) a mix of ticked and empty boxes (todo 4 is the first ticked one) · 4) tapping a post opens its details, back returns to the list · 5) post 1 shows 5 comments, the first from Eliseo@gardner.biz.</p></aside>
+  <aside class="notes"><p>Exercise 2: the JSON key is <code>abbreviation</code> (for example "ATL"): add a field, read it in <code>fromJson</code>, then <code>leading: CircleAvatar(child: Text(team.abbreviation))</code>. Exercise 3: the title is built in <code>build()</code>, so it updates after <code>setState</code>. Exercise 5: the players list is also under <code>"data"</code>, with <code>first_name</code> and <code>last_name</code>.</p></aside>
 </section>
 
 </main>
@@ -887,5 +891,35 @@ est aut tenetur dolor neque</span></div></div></div>
 <div class="hint" aria-hidden="true"><kbd>←</kbd> <kbd>→</kbd> navigate · <kbd>F</kbd> fullscreen · <kbd>N</kbd> notes · <kbd>T</kbd> theme</div>
 
 <script src="js/deck.js"></script>
+<script>
+  /* Lecture 15 · live NBA demo: a spinner, then the list (or an error), for real */
+  (() => {
+    const btn = document.getElementById('nbaFetch');
+    const key = document.getElementById('nbaKey');
+    const box = document.getElementById('nbaState');
+    if (!btn) return;
+    const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    const set = (html, cls) => { box.className = 'nba-state ' + cls; box.innerHTML = html; };
+    const fail = msg => set('<div class="nba-row"><span class="nba-pill nba-pill--err">❌ Error</span><p>' + esc(msg) + '</p></div>', 'is-err');
+    async function run() {
+      const k = key.value.trim();
+      if (!k) { fail('Please paste your free API key first: the server needs to know who is asking.'); return; }
+      set('<div class="nba-row"><span class="nba-pill nba-pill--wait">⏳ Waiting</span><div class="nba-spin"></div><p>Talking to the kitchen… fetching teams.</p></div>', 'is-wait');
+      try {
+        const res = await fetch('https://api.balldontlie.io/v1/teams', { headers: { Authorization: k } });
+        if (!res.ok) throw new Error('The server replied ' + res.status + (res.status === 401 ? ' Unauthorized: check the key.' : '.'));
+        const json = await res.json();
+        const teams = (json && json.data) || [];
+        if (!teams.length) throw new Error('No teams came back.');
+        set('<div class="nba-row"><span class="nba-pill nba-pill--ok">✅ Success</span><p>' + teams.length + ' teams loaded: this is your <code>ListView.builder</code>.</p></div>'
+          + '<ul class="nba-teams">' + teams.map(t => '<li>' + esc(t.full_name) + '</li>').join('') + '</ul>', 'is-ok');
+      } catch (e) {
+        fail('Could not load teams: ' + e.message);
+      }
+    }
+    btn.addEventListener('click', () => { run(); btn.blur(); });
+    key.addEventListener('keydown', e => { if (e.key === 'Enter') run(); });
+  })();
+</script>
 </body>
 </html>

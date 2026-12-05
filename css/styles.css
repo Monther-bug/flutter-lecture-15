@@ -2369,3 +2369,42 @@ code, kbd, .term pre, .def > code, .url__p > code { font-variant-ligatures: none
 .canvas pre, .canvas code, .canvas kbd, .notes-panel code { font-variant-ligatures: none !important; }
 /* Code inside meme captions stays readable on the light boards in dark mode */
 .meme .cap--ink code { color: #0B57A0; }
+
+
+/* ---------- Lecture 15 · NBA example: endpoint bar, line-by-line notes, live demo ---------- */
+.urlbar { display: flex; align-items: center; gap: 1cqw; padding: 1.1cqw 1.6cqw; border-radius: 99cqw; background: var(--code-bg); border: 1px solid var(--brd-strong); font: 600 1.55cqw/1.2 var(--font-mono); color: #CBD5E1; box-shadow: var(--shadow); }
+.urlbar .ico { font-size: 1.4cqw; color: #8C9BB3; flex: none; }
+.urlbar .u-base { color: #CBD5E1; }
+.urlbar .u-path { color: #FB923C; }
+.ph .m-tile--plain { grid-template-columns: 1fr; padding: .7em 1.1em; }
+.ph .m-tile--plain .m-tt { font-weight: 500; }
+.lines { display: grid; gap: .7cqw; align-content: start; }
+.line { display: grid; grid-template-columns: 4.6cqw 1fr; gap: 1cqw; align-items: start; font-size: 1.2cqw; line-height: 1.42; }
+.line > b { display: grid; place-items: center; min-height: 2.2cqw; padding: 0 .3cqw; border-radius: .5cqw; border: 1px solid var(--c); background: color-mix(in srgb, var(--c) 20%, transparent); color: var(--text); font: 700 .95cqw/1 var(--font-mono); white-space: nowrap; }
+.line > span { padding-top: .2cqw; }
+.flowline { display: flex; flex-wrap: wrap; align-items: center; gap: .5cqw; margin-top: .6cqw; font-size: 1.05cqw; }
+.flowline span { padding: .4cqw .85cqw; border-radius: 99cqw; background: var(--surface-2); border: 1px solid var(--brd); }
+.flowline i { color: var(--sky); font-style: normal; font-weight: 700; }
+.filemap { display: grid; gap: .8cqw; }
+.fm { display: grid; grid-template-columns: 2.8cqw 1fr auto; align-items: center; gap: 1cqw; padding: 1cqw 1.3cqw; border-radius: .9cqw; background: var(--surface); border: 1px solid var(--brd); font-size: 1.3cqw; }
+.fm > b { display: grid; place-items: center; width: 2.6cqw; height: 2.6cqw; border-radius: 50%; background: var(--grad); color: #fff; font: 700 1.1cqw/1 var(--font-head); }
+.fm small { font: 600 .95cqw/1 var(--font-mono); color: var(--muted); }
+.fm--hl { border-color: var(--sky); box-shadow: 0 0 0 .25cqw var(--sky-tint); }
+.nba-demo__row { display: flex; gap: 1cqw; }
+.nba-demo__key { flex: 1; padding: 1cqw 1.3cqw; border-radius: .8cqw; border: 1px solid var(--brd-strong); background: var(--bg-elev); color: var(--text); font: 500 1.3cqw/1.2 var(--font-mono); }
+.nba-demo__key:focus { outline: none; border-color: var(--sky); box-shadow: 0 0 0 .25cqw var(--sky-tint); }
+.nba-demo__btn { padding: 1cqw 2cqw; border: 0; border-radius: .8cqw; background: var(--grad); color: #fff; font: 700 1.35cqw/1 var(--font-head); cursor: pointer; }
+.nba-demo__btn:focus-visible { outline: 2px solid var(--sky); outline-offset: .3cqw; }
+.nba-state { min-height: 12cqw; padding: 1.4cqw 1.6cqw; border-radius: 1cqw; border: 1px solid var(--brd); background: var(--surface); font-size: 1.3cqw; line-height: 1.5; overflow: auto; }
+.nba-state.is-wait { border-color: var(--sky-brd); }
+.nba-state.is-err { border-color: rgba(248, 113, 113, .45); }
+.nba-state.is-ok { border-color: rgba(74, 222, 128, .45); }
+.nba-row { display: flex; align-items: center; gap: 1cqw; }
+.nba-pill { flex: none; padding: .35cqw .8cqw; border-radius: .5cqw; font: 700 1.05cqw/1.2 var(--font-body); }
+.nba-pill--wait { background: var(--sky-tint); color: var(--sky); }
+.nba-pill--err { background: rgba(248, 113, 113, .14); color: var(--bad); }
+.nba-pill--ok { background: rgba(74, 222, 128, .14); color: var(--ok); }
+.nba-spin { width: 1.8cqw; height: 1.8cqw; border-radius: 50%; border: .25cqw solid var(--sky-tint); border-top-color: var(--sky); animation: nba-spin .8s linear infinite; flex: none; }
+@keyframes nba-spin { to { transform: rotate(360deg); } }
+.nba-teams { list-style: none; margin-top: 1cqw; display: grid; grid-template-columns: repeat(5, 1fr); gap: .6cqw; }
+.nba-teams li { padding: .55cqw .8cqw; border-radius: .6cqw; background: var(--bg-elev); border: 1px solid var(--brd); font-size: 1.05cqw; }
